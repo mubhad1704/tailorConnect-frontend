@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+*{
+  font-family: "Josefin Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body{
+  background-color: #f7fffa;
+}
+
+/*F1F3E0 D2DCB6 A1BC98 778873 */
