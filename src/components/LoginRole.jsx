@@ -29,8 +29,9 @@ function LoginRole() {
       if (response.status === 200) {
         const token = response.data.token;
         sessionStorage.setItem("token", token);
+        sessionStorage.setItem("user", JSON.stringify(response.data.existingUser));
         toast.success(response.data.message);
-        const role = response.data.user.role;
+        const role = response.data.existingUser.role;
 
         setTimeout(() => {
           if (role === "admin") navigate("/admin");
@@ -61,12 +62,12 @@ function LoginRole() {
       if (response.status == 200) {
         const existingUser = response.data.existingUser;
         console.log(existingUser);
-        sessionStorage.setItem("user", existingUser);
+        sessionStorage.setItem("user", JSON.stringify(existingUser));
         sessionStorage.setItem("token", response.data.token);
         toast.success(response.data.message);
-        setTimeout(()=>{
-          navigate("/customer")
-        },2000)
+        setTimeout(() => {
+          navigate("/customer");
+        }, 2000);
       } else {
         alert(response.response.data);
       }
@@ -76,21 +77,21 @@ function LoginRole() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7fffa]">
+    <div className="min-h-screen bg-[#f7fffa] dark:bg-slate-950 transition-colors duration-300">
       <Contactheader />
 
       <div className="flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+        <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl dark:shadow-emerald-900/10 p-8 border border-gray-500/20 dark:border-slate-800 transition-colors">
           {/* Title */}
-          <h2 className="text-3xl font-extrabold text-center text-[#1C3F3A]">
+          <h2 className="text-3xl font-extrabold text-center text-[#1C3F3A] dark:text-emerald-400">
             Login
           </h2>
-          <p className="text-center text-gray-500 mt-1 mb-8">
+          <p className="text-center text-gray-500 dark:text-slate-400 mt-1 mb-8">
             Welcome back! Please enter your details
           </p>
           {/* Email */}
           <div className="mb-5">
-            <label className="block text-sm font-semibold text-gray-600 mb-1">
+            <label className="block text-sm font-semibold text-gray-600 dark:text-slate-300 mb-1">
               Email Address
             </label>
             <input
@@ -98,7 +99,7 @@ function LoginRole() {
               placeholder="you@example.com"
               className="w-full px-4 py-2.5 border border-gray-300 rounded-lg 
                          focus:outline-none focus:ring-2 focus:ring-[#1C3F3A]
-                         transition"
+                         transition dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-emerald-500/50"
               onChange={(e) =>
                 setUserDetails({ ...userDetails, email: e.target.value })
               }
@@ -106,7 +107,7 @@ function LoginRole() {
           </div>
           {/* Password */}
           <div className="mb-7">
-            <label className="block text-sm font-semibold text-gray-600 mb-1">
+            <label className="block text-sm font-semibold text-gray-600 dark:text-slate-300 mb-1">
               Password
             </label>
 
@@ -114,9 +115,9 @@ function LoginRole() {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder="Password"
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg 
+                className="w-full px-4 py-2.5 border border-gray-300 dark:bg-slate-800 dark:border-slate-700 rounded-lg dark:focus:ring-emerald-500/50
                          focus:outline-none focus:ring-2 focus:ring-[#1C3F3A]
-                         transition"
+                         transition dark:text-gray-300"
                 onChange={(e) =>
                   setUserDetails({ ...userDetails, password: e.target.value })
                 }
@@ -124,7 +125,7 @@ function LoginRole() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-2.5 text-gray-500"
+                className="absolute right-3 top-2.5 text-gray-500 dark:text-slate-400 hover:text-[#1C3F3A] dark:hover:text-emerald-400"
               >
                 {showPassword ? <FaEye /> : <FaEyeSlash />}
               </button>
@@ -133,9 +134,9 @@ function LoginRole() {
           {/* Login Button */}
           <button
             onClick={handleLogin}
-            className="w-full bg-[#1C3F3A] text-white py-3 mb-5 rounded-lg 
+            className="w-full bg-[#1C3F3A] dark:bg-emerald-600 text-white py-3 mb-5 rounded-lg 
                        font-semibold tracking-wide
-                       hover:bg-[#16332f] hover:shadow-lg
+                       hover:bg-[#16332f] dark:hover:bg-emerald-700 hover:shadow-lg
                        active:scale-[0.98] transition-all duration-200"
           >
             Login
@@ -150,11 +151,11 @@ function LoginRole() {
             }}
           />
           {/* Footer */}
-          <p className="text-center text-sm text-gray-500 mt-7">
+         <p className="text-center text-sm text-gray-500 dark:text-slate-400 mt-7">
             Don’t have an account?{" "}
             <Link
               to="/register"
-              className="text-[#1C3F3A] font-semibold hover:underline"
+              className="text-[#1C3F3A] dark:text-emerald-400 font-semibold hover:underline"
             >
               Sign up
             </Link>

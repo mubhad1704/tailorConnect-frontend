@@ -1,26 +1,27 @@
-import React from 'react'
-import AdminSidebar from '../components/AdminSidebar'
-import { Outlet } from 'react-router-dom'
-import LoginHeader from '../../components/LoginHeader'
+import React from "react";
+import AdminSidebar from "../components/AdminSidebar";
+import { Outlet } from "react-router-dom";
+import LoginHeader from "../../components/LoginHeader";
 
 function AdminDashboard() {
   return (
-     <div>
-      <LoginHeader />
+    <div className="min-h-screen bg-slate-100">
+      {/* Top Header */}
 
-      <div className="md:grid grid-cols-5 min-h-screen">
+      {/* Layout */}
+      <div className="flex">
         {/* Sidebar */}
-        <div className="col-span-1">
+        <aside className="hidden lg:block w-64">
           <AdminSidebar />
-        </div>
+        </aside>
 
         {/* Main Content */}
-        <div className="col-span-4 p-6 bg-gray-100">
+        <main className="flex-1  bg-slate-50 min-h-screen">
           <Outlet />
-        </div>
+        </main>
       </div>
     </div>
-  )
+  );
 }
 
-export default AdminDashboard
+export default AdminDashboard;

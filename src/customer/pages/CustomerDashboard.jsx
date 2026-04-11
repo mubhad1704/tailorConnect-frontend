@@ -7,17 +7,19 @@ import CustomerSideBar from "../components/CustomerSidebar";
 function CustomerDashboard() {
   return (
     <div>
-      <LoginHeader />
+      <div className="min-h-screen bg-slate-100">
+      
+        {/* Layout */}
+        <div className="flex">
+          {/* Sidebar */}
+          <aside className="hidden lg:block w-64">
+            <CustomerSideBar />
+          </aside>
 
-      <div className="md:grid grid-cols-5 min-h-screen">
-        {/* Sidebar */}
-        <div className="col-span-1">
-          <CustomerSideBar />
-        </div>
-
-        {/* Main Content */}
-        <div className="col-span-4 p-6 bg-gray-100">
-          <Outlet />
+          {/* Main Content */}
+          <main className="flex-1  bg-slate-50 min-h-screen">
+            <Outlet />
+          </main>
         </div>
       </div>
     </div>

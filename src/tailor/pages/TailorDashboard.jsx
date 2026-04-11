@@ -6,17 +6,17 @@ import { Outlet } from "react-router-dom";
 function TailorDashboard() {
   return (
     <div>
-      <LoginHeader />
-      <div className="md:grid grid-cols-5">
-        <div className="col-span-1">
-          <TailorSideBar />
-        </div>
-        <div className="col-span-4">
-          
+      <div className="min-h-screen bg-slate-100">
+        {/* Layout */}
+        <div className="flex">
+          {/* Sidebar */}
+          <aside className="hidden lg:block w-64">
+            <TailorSideBar />
+          </aside>
+          {/* Main Content */}
+          <main className="flex-1  bg-slate-50 min-h-screen">
             <Outlet />
-            
-            
-         
+          </main>
         </div>
       </div>
     </div>
