@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Contactheader from "./Contactheader";
 import { googleLoginAPI, loginUserAPI } from "../services/allAPI";
@@ -6,6 +6,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { GoogleLogin } from "@react-oauth/google";
 import { jwtDecode } from "jwt-decode";
 import { Bounce, ToastContainer, toast } from "react-toastify";
+import { getDashboardPath } from "./AuthGuards";
 
 function LoginRole() {
   const [showPassword, setShowPassword] = useState(false);
@@ -15,12 +16,20 @@ function LoginRole() {
     password: "",
   });
 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      navigate(getDashboardPath(), { replace: true });
+    }
+  }, [navigate]);
+
   const handleLogin = async () => {
     console.log(userDetails);
     const { email, password } = userDetails;
 
     if (!email || !password) {
       toast.info("Please Fill all the fields");
+      return;
     }
 
     try {
@@ -28,16 +37,16 @@ function LoginRole() {
       console.log(response);
       if (response.status === 200) {
         const token = response.data.token;
-        sessionStorage.setItem("token", token);
-        sessionStorage.setItem("user", JSON.stringify(response.data.existingUser));
+        localStorage.setItem("token", token);
+        localStorage.setItem("user", JSON.stringify(response.data.existingUser));
         toast.success(response.data.message);
         const role = response.data.existingUser.role;
 
         setTimeout(() => {
-          if (role === "admin") navigate("/admin");
-          else if (role === "tailor") navigate("/tailor");
-          else if (role === "shop") navigate("/shop");
-          else navigate("/customer");
+          if (role === "admin") navigate("/admin", { replace: true });
+          else if (role === "tailor") navigate("/tailor", { replace: true });
+          else if (role === "shop") navigate("/shop", { replace: true });
+          else navigate("/customer", { replace: true });
         }, 2000);
       } else {
         toast.info(response.response.data.message);
@@ -62,11 +71,15 @@ function LoginRole() {
       if (response.status == 200) {
         const existingUser = response.data.existingUser;
         console.log(existingUser);
-        sessionStorage.setItem("user", JSON.stringify(existingUser));
-        sessionStorage.setItem("token", response.data.token);
+        localStorage.setItem("user", JSON.stringify(existingUser));
+        localStorage.setItem("token", response.data.token);
         toast.success(response.data.message);
+        const role = existingUser?.role;
         setTimeout(() => {
-          navigate("/customer");
+          if (role === "admin") navigate("/admin", { replace: true });
+          else if (role === "tailor") navigate("/tailor", { replace: true });
+          else if (role === "shop") navigate("/shop", { replace: true });
+          else navigate("/customer", { replace: true });
         }, 2000);
       } else {
         alert(response.response.data);

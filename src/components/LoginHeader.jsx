@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const parentVariants = {
   hidden: { opacity: 0 },
@@ -19,6 +19,13 @@ const childVariants = {
 };
 
 function LoginHeader() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/login", { replace: true });
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -44,10 +51,12 @@ function LoginHeader() {
           animate="show"
         >
           <motion.li variants={childVariants}>
-              <a className="bg-[#1C3F3A] text-white text-sm md:text-base p-3 rounded-xl px-5 hover:bg-[#1c3f3ade] cursor-pointer">
-                Logout
-              </a>
-          
+            <button
+              onClick={handleLogout}
+              className="bg-[#1C3F3A] text-white text-sm md:text-base p-3 rounded-xl px-5 hover:bg-[#1c3f3ade] cursor-pointer"
+            >
+              Logout
+            </button>
           </motion.li>
         </motion.ul>
       </div>

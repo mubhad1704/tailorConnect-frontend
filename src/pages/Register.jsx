@@ -4,9 +4,17 @@ import { Bounce, ToastContainer, toast } from "react-toastify";
 import Contactheader from "../components/Contactheader";
 import { registerUserAPI } from "../services/allAPI";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { getDashboardPath } from "../components/AuthGuards";
 
 function Register() {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      navigate(getDashboardPath(), { replace: true });
+    }
+  }, [navigate]);
 
   const [userData, setUserData] = useState({
     username: "",

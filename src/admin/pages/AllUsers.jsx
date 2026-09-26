@@ -14,7 +14,7 @@ function AllUsers() {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const token = sessionStorage.getItem("token");
+        const token = localStorage.getItem("token");
         const reqHeader = { Authorization: `Bearer ${token}` };
         const response = await allUserAPI(reqHeader);
         setUsers(response.data);
@@ -80,7 +80,7 @@ function AllUsers() {
 
         {/* Users Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {users.map((item) => (
+          {users && users.map((item) => (
             <div
               key={item._id}
               className="bg-white dark:bg-slate-800 rounded-xl border border-gray-500/20 dark:border-slate-700 shadow-sm hover:shadow-md dark:hover:border-emerald-500/30 transition p-5"

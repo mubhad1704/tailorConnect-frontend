@@ -7,14 +7,14 @@ const CustomerProfile = () => {
   const [token, setToken] = useState("");
 
   useEffect(() => {
-    setToken(sessionStorage.getItem("token"));
+    setToken(localStorage.getItem("token"));
   }, []);
 
   const [userDetails, setUserDetails] = useState({});
 
   useEffect(() => {
     const userUpdate = () => {
-      const raw = sessionStorage.getItem("user");
+      const raw = localStorage.getItem("user");
       if (raw) setUserDetails(JSON.parse(raw));
     };
     userUpdate();

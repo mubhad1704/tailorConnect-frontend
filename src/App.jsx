@@ -38,22 +38,68 @@ import CustomerMeasurement from "./customer/pages/CustomerMeasurement";
 import MeasurementHistory from "./customer/components/MeasurementHistory";
 import ShopMeasurements from "./shop/pages/ShopMeasurements";
 
+import { PublicRoute, ProtectedRoute } from "./components/AuthGuards";
+
 function App() {
   return (
     <>
       <Routes>
         <Route path="/" element={<Landingpage />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<LoginRole />} />
-        <Route path="/register" element={<Register />} />
 
-        {/* Dashboard */}
-        <Route path="/customer-dashboard" element={<CustomerDashboard />} />
-        <Route path="/admin-dashboard" element={<AdminDashboard />} />
-        <Route path="/shop-dashboard" element={<ShopDashboard />} />
+        {/* Public auth routes - redirected to dashboard if already logged in */}
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <LoginRole />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicRoute>
+              <Register />
+            </PublicRoute>
+          }
+        />
+
+        {/* Standalone Dashboard Routes */}
+        <Route
+          path="/customer-dashboard"
+          element={
+            <ProtectedRoute allowedRoles={["customer"]}>
+              <CustomerDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin-dashboard"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/shop-dashboard"
+          element={
+            <ProtectedRoute allowedRoles={["shop"]}>
+              <ShopDashboard />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Tailor */}
-        <Route path="/tailor" element={<TailorDashboard />}>
+        <Route
+          path="/tailor"
+          element={
+            <ProtectedRoute allowedRoles={["tailor"]}>
+              <TailorDashboard />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<TailorHome />} />
           <Route path="profile" element={<TailorProfile />} />
           <Route path="orders" element={<TailorOrders />} />
@@ -62,8 +108,16 @@ function App() {
           <Route path="measurement" element={<AddMeasurement />} />
           <Route path="payment/history" element={<PaymentHistory />} />
         </Route>
-        {/* Customer*/}
-        <Route path="/customer" element={<CustomerDashboard />}>
+
+        {/* Customer */}
+        <Route
+          path="/customer"
+          element={
+            <ProtectedRoute allowedRoles={["customer"]}>
+              <CustomerDashboard />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<CustomerHome />} />
           <Route path="tailor" element={<BrowseTailors />} />
           <Route path="shops" element={<BrowseShops />} />
@@ -74,7 +128,14 @@ function App() {
         </Route>
 
         {/* Shop */}
-        <Route path="/shop" element={<ShopDashboard />}>
+        <Route
+          path="/shop"
+          element={
+            <ProtectedRoute allowedRoles={["shop"]}>
+              <ShopDashboard />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<ShopHome />} />
           <Route path="profile" element={<ShopProfile />} />
           <Route path="orders" element={<ShopOrders />} />
@@ -83,8 +144,16 @@ function App() {
           <Route path="payments" element={<ShopPayments />} />
           <Route path="portfolio" element={<ShopPortfolio />} />
         </Route>
+
         {/* Admin */}
-        <Route path="/admin" element={<AdminDashboard />}>
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<AdminHome />} />
           <Route path="tailors" element={<ManageTailors />} />
           <Route path="shops" element={<ManageShops />} />

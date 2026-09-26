@@ -16,7 +16,7 @@ function SingleCustomer() {
   useEffect(() => {
     const viewCustomer = async () => {
       try {
-        const token = sessionStorage.getItem("token");
+        const token = localStorage.getItem("token");
         const reqHeader = {
           Authorization: `Bearer ${token}`,
         };
@@ -40,7 +40,7 @@ function SingleCustomer() {
 
   const handleApprove = async () => {
     try {
-      const token = sessionStorage.getItem("token");
+      const token = localStorage.getItem("token");
       const reqHeader = {
         Authorization: `Bearer ${token}`,
       };
@@ -61,7 +61,7 @@ function SingleCustomer() {
   };
   const handleSuspend = async () => {
     try {
-      const token = sessionStorage.getItem("token");
+      const token = localStorage.getItem("token");
       const reqHeader = {
         Authorization: `Bearer ${token}`,
       };

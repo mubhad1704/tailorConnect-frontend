@@ -8,7 +8,7 @@ function ManageCustomers() {
   useEffect(() => {
     const fetchCustomers = async () => {
       try {
-        const token = sessionStorage.getItem("token");
+        const token = localStorage.getItem("token");
 
         const reqHeader = {
           Authorization: `Bearer ${token}`,

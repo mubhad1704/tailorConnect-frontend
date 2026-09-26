@@ -24,10 +24,10 @@ function CustomerSideBar() {
     }`;
 
   const handleLogout = () => {
-    sessionStorage.clear();
+    localStorage.clear();
     toast.success("Logged out successfully");
     setTimeout(() => {
-      navigate("/login");
+      navigate("/login", { replace: true });
     }, 2000);
   };
 
